@@ -8,7 +8,7 @@ def create_random_binary_file(size_in_bytes):
     return os.urandom(size_in_bytes)
 
 def chunk_file(file, chunk_number,chunk_size):
-    for chunk_number in range(CHUNK_COUNT):
+    for chunk_number in range(FILE_SIZE // chunk_size):
         bytechunk = file[chunk_number*chunk_size:chunk_number*chunk_size + chunk_size]
         chunk_hash = hashlib.sha256(bytechunk.encode()).hexdigest()
         chunks.append((chunk_hash, bytechunk.encode()))
