@@ -19,7 +19,7 @@ def main():
         ip_addr, port = addr
         message_type, peer_id, payload_length = deserializeHeader(data)
         match message_type:
-            case MessageType.REGISTER_REQ.value:
+            case MessageType.REGISTER_REQ:
                 peer_already_exists = False
                 peer_id = 0
                 for peer in ONLINE_PEERS:
@@ -32,12 +32,12 @@ def main():
                     peer_id = LAST_PEER_ID
                     ONLINE_PEERS.append(Peer(LAST_PEER_ID, ip_addr, port))
                     print(f'New peer added {addr}')
-                print([peer.port_number for peer in ONLINE_PEERS])
-                data = serializeHeader(MessageType.REGISTER_ACK.value, peer_id, 0)
+                print(ONLINE_PEERS)
+                data = serializeHeader(MessageType.REGISTER_ACK, peer_id, 0)
                 s.sendto(data, addr)
                 
-            case MessageType.PEER_ID_REQ.value:
-                header = serializeHeader(MessageType.PEER_ID_DATA.value, 0, 0)
+            case MessageType.PEER_ID_REQ:
+                header = serializeHeader(MessageType.PEER_ID_DATA, 0, 0)
                 payload = bytes()
                 for peer in ONLINE_PEERS:
                     payload += serializePeerData(peer)

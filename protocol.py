@@ -1,7 +1,7 @@
 import struct
-from enum import Enum, auto
+from enum import IntEnum, auto
 
-class MessageType(Enum):
+class MessageType(IntEnum):
     REGISTER_REQ = auto()
     REGISTER_ACK = auto()
     PEER_ID_REQ = auto()
