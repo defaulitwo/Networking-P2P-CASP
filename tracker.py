@@ -9,7 +9,7 @@ s.bind(SERVER)
 
 print(f"(Server) Socket bound to {s.getsockname()}")
 
-ONLINE_PEERS: list[Peer] = []
+ONLINE_PEERS: list[PeerState] = []
 LAST_PEER_ID = 0
 
 def main():
@@ -23,14 +23,14 @@ def main():
                 peer_already_exists = False
                 peer_id = 0
                 for peer in ONLINE_PEERS:
-                    if peer.ip_address == ip_addr and peer.port_number == port:
+                    if peer.addr == addr:
                         peer_already_exists = True
                         peer_id = peer.peer_id
                         break;
                 if not peer_already_exists:
                     LAST_PEER_ID += 1
                     peer_id = LAST_PEER_ID
-                    ONLINE_PEERS.append(Peer(LAST_PEER_ID, ip_addr, port))
+                    ONLINE_PEERS.append(PeerState(LAST_PEER_ID, (ip_addr, port), 0))
                     print(f'New peer added {addr}')
                 print(ONLINE_PEERS)
                 data = serializeHeader(MessageType.REGISTER_ACK, peer_id, 0)
