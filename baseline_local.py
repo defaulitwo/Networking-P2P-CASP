@@ -39,7 +39,7 @@ ONLINE_PEERS = []
 
 def getPeers():
     data = serializeHeader(MessageType.PEER_ID_REQ, 0, 0)
-    s.sendto(data, SERVER)
+    s.sendto(data, SERVER_ADDR)
     try:
         response_data, _ = s.recvfrom(MTU_LIMIT)
         message_type, peer_id, payload_length = deserializeHeader(response_data)

@@ -8,6 +8,8 @@ class MessageType(IntEnum):
     PEER_ID_DATA = auto()
     HEARTBEAT_REQ = auto()
     HEARTBEAT_ACK = auto()
+    CHUNK_REQ = auto()
+    CHUNK_DATA = auto()
     
 HEADER_FORMAT = "!BBH"
 # |message type|peer id|payload length|

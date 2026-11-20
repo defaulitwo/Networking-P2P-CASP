@@ -5,7 +5,7 @@ from protocol import *
 from common import *
 
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.bind(SERVER)
+s.bind(SERVER_ADDR)
 
 print(f"(Server) Socket bound to {s.getsockname()}")
 
@@ -25,12 +25,12 @@ def main():
                 for peer in ONLINE_PEERS:
                     if peer.addr == addr:
                         peer_already_exists = True
-                        peer_id = peer.peer_id
+                        peer_id = peer.id
                         break;
                 if not peer_already_exists:
                     LAST_PEER_ID += 1
                     peer_id = LAST_PEER_ID
-                    ONLINE_PEERS.append(PeerState(LAST_PEER_ID, (ip_addr, port), 0))
+                    ONLINE_PEERS.append(PeerState(LAST_PEER_ID, (ip_addr, port)))
                     print(f'New peer added {addr}')
                 print(ONLINE_PEERS)
                 data = serializeHeader(MessageType.REGISTER_ACK, peer_id, 0)
