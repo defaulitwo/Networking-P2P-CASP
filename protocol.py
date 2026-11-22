@@ -8,12 +8,17 @@ class MessageType(IntEnum):
     PEER_ID_DATA = auto()
     HEARTBEAT_REQ = auto()
     HEARTBEAT_ACK = auto()
+    CHUNK_BITMAP = auto()
     CHUNK_REQ = auto()
     CHUNK_DATA = auto()
+    MAP_COMPLETE = auto()
     
-HEADER_FORMAT = "!BBH"
+HEADER_FORMAT = '!BBH'
 # |message type|peer id|payload length|
 HEADER_SIZE = struct.calcsize(HEADER_FORMAT)
 
-PEER_DATA_FORMAT = "!BBBBBH"
+PEER_DATA_FORMAT = '!BBBBBH'
 # |peer id|1st ip quartet|2nd ip quartet|3rd ip quartet|4th ip quartet|port number|
+
+CHUNK_BITMAP_FORMAT = '!B'
+# |1 byte for chunk bitmap|

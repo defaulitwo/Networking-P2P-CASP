@@ -3,6 +3,23 @@ from config import *
 from serialization import *
 from protocol import *
 from common import *
+import random
+import hashlib
+
+random.seed(RANDOM_SEED)
+
+def create_random_binary_file(size_in_bytes) -> bytes:
+    return random.randbytes(size_in_bytes)
+
+def chunk_file(file, chunk_size) -> list[tuple[str, bytes]]:
+    chunks: list[tuple[str, bytes]] = []
+    for chunk_number in range(FILE_SIZE // chunk_size):
+        bytechunk = file[chunk_number * chunk_size : chunk_number*chunk_size + chunk_size]
+        chunk_hash = hashlib.sha256(bytechunk).hexdigest()
+        chunks.append((chunk_hash, bytechunk))
+        print(f"Chunk {chunk_number} created: {chunk_hash} ({len(bytechunk)} bytes)")
+    return chunks
+
 
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 s.bind(SERVER_ADDR)
