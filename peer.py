@@ -115,7 +115,7 @@ class Peer:
                     if not peer.last_heartbeat_answered:
                         peer.consecutive_heartbeats_unanswered += 1
                     peer.last_heartbeat_answered = False
-                    self.log(f'sent peer {peer} heartbeat request')
+                    self.log(f'sent peer {peer.id} heartbeat request')
             
             time.sleep(MEASURE_RTT_INTERVAL)
             
@@ -127,7 +127,7 @@ class Peer:
                         unresponsive_peers.append(peer_id)
                 for peer_id in unresponsive_peers:
                     del self.online_peers[peer_id]
-                    self.log(f'removed peer {peer_id}, {MAX_CONSECUTIVE_HEARBEATS_UNANSWERED} or more consecutive unanswered heartbeats')
+                    self.log(f'peer {peer_id} removed, {MAX_CONSECUTIVE_HEARBEATS_UNANSWERED} or more consecutive unanswered heartbeats')
             
             # build priority queue of peers
             with self.online_peers_lock:
