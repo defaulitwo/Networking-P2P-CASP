@@ -20,5 +20,11 @@ HEADER_SIZE = struct.calcsize(HEADER_FORMAT)
 PEER_DATA_FORMAT = '!BBBBBH'
 # |peer id|1st ip quartet|2nd ip quartet|3rd ip quartet|4th ip quartet|port number|
 
-CHUNK_BITMAP_FORMAT = '!B'
-# |1 byte for chunk bitmap|
+CHUNK_BITMAP_FORMAT = '!32s'
+# |32 bytes for chunk bitmap|
+
+CHUNK_REQ_FORMAT = '!B'
+# |1 byte chunk number|
+
+CHUNK_DATA_FORMAT = '!B128s32s'
+# |1 byte chunk number|128 bytes chunk data|32 bytes chunk SHA-256 hash|
