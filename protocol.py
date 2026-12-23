@@ -1,5 +1,6 @@
 import struct
 from enum import IntEnum, auto
+from config import CHUNK_SIZE
 
 class MessageType(IntEnum):
     REGISTER_REQ = auto()
@@ -12,19 +13,16 @@ class MessageType(IntEnum):
     CHUNK_REQ = auto()
     CHUNK_DATA = auto()
     MAP_COMPLETE = auto()
-    
-HEADER_FORMAT = '!BBH'
-# |message type|peer id|payload length|
+
+# 12-byte binary header (<= 16 bytes):
+# Protocol_ID (2B) | Version (1B) | Message_Type (1B) | Sequence_Num (4B) | Peer_ID (2B) | Payload_Length (2B)
+HEADER_FORMAT = '!HBBIHH'
 HEADER_SIZE = struct.calcsize(HEADER_FORMAT)
 
-PEER_DATA_FORMAT = '!BBBBBH'
-# |peer id|1st ip quartet|2nd ip quartet|3rd ip quartet|4th ip quartet|port number|
+# Peer_ID (2B) | IPv4 (4B) | Port (2B) = 8 bytes
+PEER_DATA_FORMAT = '!HBBBBH'
 
 CHUNK_BITMAP_FORMAT = '!32s'
-# |32 bytes for chunk bitmap|
-
 CHUNK_REQ_FORMAT = '!B'
-# |1 byte chunk number|
-
-CHUNK_DATA_FORMAT = '!B128s32s'
-# |1 byte chunk number|128 bytes chunk data|32 bytes chunk SHA-256 hash|
+CHUNK_DATA_FORMAT = f'!B{CHUNK_SIZE}s32s'
+MAP_COMPLETE_FORMAT = '!32s'  # Full assembled file SHA-256 digest

@@ -1,13 +1,21 @@
 RANDOM_SEED = 1232123
+PROTOCOL_ID = 0x4350  # 'CP' for CASP
+PROTOCOL_VERSION = 1
+
 SERVER_ADDR = ("127.0.0.1", 1104)
+SEEDER_ADDR = ("127.0.0.1", 1105)
 MTU_LIMIT = 1200
-TIMEOUT = 1
-CHUNK_SIZE = 1024 # size of each chunk in bytes
-CHUNK_COUNT = 256
-FILE_SIZE = CHUNK_SIZE * CHUNK_COUNT # size of the file in bytes (1 MB)
-TTL_MAX_WAIT = 0.5
-UPDATE_PEERS_INTERVAL = 2
-MEASURE_RTT_INTERVAL = 1
-CHUNK_REQ_INTERVAL = 0.05
-MAX_CONSECUTIVE_HEARTBEATS_UNANSWERED = 100 # number of unanswered heartbeats before considering a peer as dead
-CHUNK_REQUEST_WINDOW_SIZE = 16 # number of chunks to be requesting at once
+TIMEOUT = 1.0
+
+CHUNK_COUNT = 256          # 64 x 64 grid (256 addressable chunks)
+CHUNK_SIZE = 48            # 48 B payload + 32 B SHA-256 + 1 B ID + 12 B hdr = 93 B packet
+FILE_SIZE = CHUNK_SIZE * CHUNK_COUNT
+SERVER_THROTTLE_BPS = 48_000  # Hard cap <= 50,000 bps (50 kbps) total outbound
+
+TTL_MAX_WAIT = 0.5         # 500 ms max wait before rerouting chunk request
+UPDATE_PEERS_INTERVAL = 0.4
+MEASURE_RTT_INTERVAL = 0.3
+CHUNK_REQ_INTERVAL = 0.02
+BITMAP_BROADCAST_INTERVAL = 0.15
+MAX_CONSECUTIVE_HEARTBEATS_UNANSWERED = 3
+CHUNK_REQUEST_WINDOW_SIZE = 16
