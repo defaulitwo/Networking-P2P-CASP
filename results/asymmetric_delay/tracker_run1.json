@@ -1,0 +1,11 @@
+{
+  "seeder_bytes_sent": 37449,
+  "seeder_outbound_kbps": 45.836222049319204,
+  "completed_clients": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "corrupted_clients": []
+}

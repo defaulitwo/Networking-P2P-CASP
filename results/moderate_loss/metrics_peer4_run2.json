@@ -1,0 +1,21 @@
+{
+  "peer_id": 5,
+  "is_map_complete": true,
+  "chunks_owned": 256,
+  "completion_time_ms": 5270.75,
+  "p2p_transfer_ratio": 0.6992,
+  "chunks_from_peers": 179,
+  "chunks_from_server": 77,
+  "chunks_sent_to_peers": 164,
+  "duplicate_chunk_count": 0,
+  "corrupted_chunks_dropped": 0,
+  "signaling_overhead": 0.9064,
+  "signaling_bytes": 18273,
+  "chunk_payload_bytes": 20160,
+  "mean_rtt_per_peer": {
+    "1": 4.866,
+    "2": 4.045,
+    "3": 4.964,
+    "4": 5.128
+  }
+}
